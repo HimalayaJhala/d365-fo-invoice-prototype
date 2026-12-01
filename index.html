@@ -192,6 +192,7 @@ svg.i16{width:16px;height:16px;flex:none;fill:currentColor}
 /* header sections */
 .sections{display:flex;gap:24px;padding:6px 0 10px;width:auto;flex-wrap:wrap}
 .sec{display:flex;gap:14px}
+.sec-group{display:flex;flex-wrap:wrap;gap:24px;position:relative}
 .col{width:200px}
 .col.cur{width:62px}
 .sec h4{font-size:12px;line-height:16px;font-weight:700;margin:4px 0 8px;letter-spacing:.01em;white-space:nowrap}
@@ -803,9 +804,11 @@ function renderInv(){
   <div class="ftabs" role="tablist">${["Overview","General","Payment","Invoice","Foreign trade","Financial tags"].map(t=>`<button class="ftab ${S.tab===t?"on":""}" role="tab" aria-selected="${S.tab===t}" data-tab="${t}">${t}</button>`).join("")}</div>
   <div class="pane" id="f-head" style="flex:0 0 170px;overflow-x:hidden;overflow-y:auto">
    ${S.tab==="Overview"?`<div class="sections">
+    <div class="sec-group" id="f-core" data-section="invoice-dates-amount" aria-label="Invoice, transaction dates and amount">
     <div class="sec"><div class="col"><h4>INVOICE</h4>${F("Vendor account",i.vacct,{...o,w:1,dd:1})}${F("Vendor name",i.vname)}${F("Invoice",i.id,{...o,w:1})}${F("Voucher",i.voucher)}${F("Terms of payment",i.terms,{...o,w:1,dd:1,link:1})}${F("Tax exempt number",i.taxno,{...o,w:1,dd:1,link:1})}</div></div>
     <div class="sec"><div class="col" style="width:130px"><h4>TRANSACTION DATES</h4>${F("Posting date",i.idate,{...o,w:1})}${F("Invoice date",i.idate,{...o,w:1})}${F("Due date",i.due,{...o,w:1})}</div></div>
     <div class="sec"><div class="col" style="width:150px"><h4>AMOUNT</h4>${F("Invoice amount",fmt(i.total),{...o,w:1,num:1})}${F("Net amount",fmt(i.net),{num:1})}${F("Line amount",fmt(sum),{num:1})}${F("Balance",fmt(bal),{num:1})}</div><div class="col cur"><h4>&nbsp;</h4>${F("Currency","DKK",{...o,w:1,dd:1,link:1})}</div></div>
+    </div>
     <div class="sec"><div class="col" style="width:150px"><h4>SALES TAX</h4>${F("Calculated sales tax amount",fmt(i.vat),{num:1})}${F("Actual sales tax amount",fmt(i.vat),{...o,w:1,num:1})}${F("Total lines tax amount",fmt(+(sum*0.25).toFixed(2)),{num:1})}${F("Sales tax group","VDOM",{...o,w:1,dd:1,link:1})}${F("Item sales tax group","ItemFull",{...o,w:1,dd:1,link:1})}<div class="fld"><label>Use tax</label><div class="toggle"><span class="tg"></span>No</div></div><div class="fld"><label>Reverse charge</label><div class="toggle"><span class="tg"></span>No</div></div></div><div class="col cur"><h4>&nbsp;</h4>${F("Currency","DKK",{link:1})}${F("Currency","DKK",{link:1})}</div></div>
     <div class="sec"><div class="col"><h4>REFERENCE</h4>${F("Purchase order",i.po,{...o,w:1,dd:1})}${F("Reference","",{...o,w:1,dd:1})}${F("Account identification","Bank",{...o,w:1,dd:1,link:1})}</div></div>
     <div class="sec"><div class="col"><h4>OTHER</h4>${F("Agreement number","",{...o,w:1,dd:1})}${F("Description",i.desc,{...o,w:1,dd:1,link:1})}</div></div>
