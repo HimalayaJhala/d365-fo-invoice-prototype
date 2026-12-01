@@ -272,10 +272,9 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;whit
 .seg-list tr.pick td{background:var(--rowsel)}
 .seg-fields{overflow:auto;overscroll-behavior:contain;padding:8px 12px;min-height:0}
 .sf{padding:4px 8px;margin:0 -8px 2px;border-radius:4px}
-.sf.hl{background:var(--rowsel)}
 .sf label{font-size:12px;color:var(--ink2);display:block;margin-bottom:2px}
 .sf .r{display:flex;align-items:center;gap:8px}
-.sf input{width:120px;height:28px;border:1px solid var(--field);border-radius:4px;padding:0 6px;background:var(--white)}
+.sf input{width:150px;height:28px;border:1px solid var(--field);border-radius:4px;padding:0 6px;background:var(--white)}
 .sf input:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 .sf .d{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg-foot{grid-column:1/-1;border-top:1px solid var(--stroke);padding:6px 10px;font-size:12px;color:var(--muted)}
@@ -835,24 +834,20 @@ function renderInv(){
       <h4>LEDGER</h4><h4 style="margin-top:10px">ACCOUNTING</h4>
       <div class="fld ledger"><label>Ledger account</label>
         <button class="ledgerbtn" id="ledgerbtn" ${ed?"":"disabled"} aria-expanded="${segOpen}" aria-haspopup="dialog"><span>${esc(ledgerStr(L))||"&nbsp;"}</span><span class="dd">${ic("chevron_down","i16")}</span></button>
-        ${""}${segOpen&&ed?`<div class="seg" id="segpanel" role="dialog" aria-label="Ledger account segments"><div class="seg-list"><table><tr><th>Value</th><th>Description</th></tr>${listRows.map(r=>`<tr data-v="${esc(r[0])}" class="${L.seg[segActive]===r[0]?"pick":""}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")||`<tr><td colspan="2" style="color:var(--muted);cursor:default">Type a value for ${segActive}.</td></tr>`}</table></div><div class="seg-fields">${SEGS.map(s=>`<div class="sf ${s===segActive?"hl":""}"><label for="sg-${s}">${s}</label><div class="r"><input id="sg-${s}" data-seg="${s}" value="${esc(L.seg[s])}"><span class="d">${esc(segDesc(s,L.seg[s]))}</span></div></div>`).join("")}</div><div class="seg-foot"><button class="rlink" id="seg-all" style="color:var(--link);font-size:12px">Show all</button></div></div>`:""}
+        ${""}${segOpen&&ed?`<div class="seg" id="segpanel" role="dialog" aria-label="Ledger account segments"><div class="seg-list"><table><tr><th>Value</th><th>Description</th></tr>${listRows.map(r=>`<tr data-v="${esc(r[0])}" class="${L.seg[segActive]===r[0]?"pick":""}"><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")||`<tr><td colspan="2" style="color:var(--muted);cursor:default">Type a value for ${segActive}.</td></tr>`}</table></div><div class="seg-fields">${(L.seg.MainAccount?SEGS:["MainAccount"]).map(s=>`<div class="sf"><label for="sg-${s}">${s}</label><div class="r"><input id="sg-${s}" data-seg="${s}" value="${esc(L.seg[s])}"><span class="d">${esc(segDesc(s,L.seg[s]))}</span></div></div>`).join("")}</div><div class="seg-foot"><button class="rlink" id="seg-all" style="color:var(--link);font-size:12px">Show all</button></div></div>`:""}
       </div>
       <div class="fld"><label>Description</label><div class="ctl r"><input value="${esc(accName(L.seg.MainAccount))}" disabled aria-label="Ledger account description"></div></div>
-      <div class="note">Main accounts and departments are demo values until the rulebook is filled in.</div>
     </div>
     <div>
       <button class="optbtn" data-act="dimopts" ${ed?"":"disabled"}>Options ${ic("chevron_down","i16")}</button>
       <h4>DEFAULT FINANCIAL DIMENSIONS</h4>
-      ${["BusinessArea","Department","Device","ICPartner","Site","RegNr","Stelnummer","Vognkort"].map(s=>`<div class="fld"><label for="dm-${s}">${s}</label><div class="pair"><div class="ctl ${ed?"w":"r"}"><input id="dm-${s}" value="${esc(L.seg[s])}" ${ed?`data-dim="${s}"`:"disabled"} aria-label="${s}"></div><div class="ctl r"><input value="${esc(segDesc(s,L.seg[s]))}" disabled aria-label="${s} description"></div></div></div>`).join("")}
+      ${["Department","BusinessArea","Site"].map(s=>`<div class="fld"><label for="dm-${s}">${s}</label><div class="pair"><div class="ctl ${ed?"w":"r"}"><input id="dm-${s}" value="${esc(L.seg[s])}" ${ed?`data-dim="${s}"`:"disabled"} aria-label="${s}"></div><div class="ctl r"><input value="${esc(segDesc(s,L.seg[s]))}" disabled aria-label="${s} description"></div></div></div>`).join("")}
     </div>
     <div>
       <h4 style="margin-top:44px">CODING FIELDS</h4>
-      <div class="fld"><label>Company accounts</label><div class="pair"><div class="ctl r"><input disabled aria-label="Company accounts"></div><div class="ctl r"><input disabled aria-label="Company accounts name"></div></div></div>
       <div class="fld"><label for="txt">Transaction text</label><div class="ctl w" style="width:calc(50% - 5px)"><input id="txt" value="${esc(L.text)}" ${ed?"":"disabled"} maxlength="60"><button class="dd" data-act="txtdd" ${ed?"":"disabled"} aria-label="Open transaction text list" style="border:0;background:none;padding:0;cursor:pointer">${ic("chevron_down","i16")}</button></div></div>
       <div class="fld"><label>Sales tax group</label><div class="pair">${`<div class="ctl w lnk"><input value="VDOM" ${ed?"":"disabled"} aria-label="Sales tax group"><span class="dd">${ic("chevron_down","i16")}</span></div>`}<div class="ctl r"><input value="Vendor Domestic/Indlandske kreditorer" disabled aria-label="Sales tax group name"></div></div></div>
       <div class="fld"><label>Item sales tax group</label><div class="pair"><div class="ctl w lnk"><input value="ItemFull" ${ed?"":"disabled"} aria-label="Item sales tax group"><span class="dd">${ic("chevron_down","i16")}</span></div><div class="ctl r"><input value="25% VAT Item/25% moms på varer" disabled aria-label="Item sales tax group name"></div></div></div>
-      <div class="fld"><label>Accrual identification</label><div class="pair"><div class="ctl r"><input disabled aria-label="Accrual identification"></div><div class="ctl r"><input disabled aria-label="Accrual name"></div></div></div>
-      <div class="fld"><label>Transaction date</label><div class="ctl r" style="width:calc(50% - 5px)"><input disabled aria-label="Transaction date"></div></div>
     </div>
    </div>
   </div>`;
@@ -899,7 +894,7 @@ function bindInv(i){
     sp.querySelectorAll("[data-seg]").forEach(inp=>{
       inp.onfocus=()=>{ if(segActive!==inp.dataset.seg){ segActive=inp.dataset.seg; renderInv(); refocus(segActive);} };
       inp.oninput=()=>{ const s=inp.dataset.seg; segAll=false; L.seg[s]=inp.value.trim(); if(s==="MainAccount") autoFill(L); persist(); renderInv(); refocus(s); };
-      inp.onkeydown=e=>{ if(e.key==="Escape"||e.key==="Enter"){ e.preventDefault(); segOpen=false; renderInv(); $("#ledgerbtn").focus(); } };
+      inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); return; } if(e.key==="Escape"){ e.preventDefault(); segOpen=false; renderInv(); $("#ledgerbtn").focus(); } };
     });
     sp.querySelectorAll("tr[data-v]").forEach(tr=>tr.onclick=()=>{ L.seg[segActive]=tr.dataset.v; if(segActive==="MainAccount") autoFill(L); persist(); renderInv(); refocus(segActive); });
     const sa=$("#seg-all"); if(sa) sa.onclick=()=>{ segAll=true; renderInv(); refocus(segActive); };

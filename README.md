@@ -12,7 +12,7 @@ The whole application is one static HTML file. There's no build step, no backend
 - Import form list with header and line grids, plus an invoice viewer
 - Invoice page with header tabs, lines, Dimensions, Sales tax and Approvers
 - Take, Edit, Save, Post, Delete and record navigation
-- Ledger account segment lookup: MainAccount, BusinessArea, Department, Device, ICPartner, Site, RegNr, Stelnummer, Vognkort
+- Ledger account segment lookup: MainAccount first, then BusinessArea, Department, Device, ICPartner, Site, RegNr, Stelnummer and Vognkort once a main account is set
 - Editable default financial dimensions once an invoice is taken
 - Import from file for multi-line invoices
 - Pre-accounting, validation, simulated voucher and sales tax details
@@ -53,8 +53,8 @@ Progress is kept in the browser's local storage, so reloading the page doesn't l
 
 1. Open the navigation pane, go to Modules and open **Import form All** under Invoices > Import forms.
 2. Select invoice 1913203768, then click **Edit** and **Take**.
-3. On the Dimensions tab, open **Ledger account**, enter main account `4420` and press Enter. ICPartner fills in as `Non ICP`.
-4. Under Default financial dimensions, enter RegNr `EL39730` and press Enter. Leave Department empty.
+3. On the Dimensions tab, open **Ledger account** and enter main account `4420`. The remaining segments appear and ICPartner fills in as `Non ICP`.
+4. In the same lookup, click **RegNr** and enter `EL39730`. Leave Department empty, then press Esc to close the lookup.
 5. Check that the ledger account reads `4420----Non ICP--EL39730`.
 6. Click **Save**, then **Post**. The invoice leaves the import form and goes to the first approver.
 
@@ -62,7 +62,7 @@ Progress is kept in the browser's local storage, so reloading the page doesn't l
 
 1. Open invoice 6000616019, then click **Edit** and **Take**.
 2. Run **Manage > Pre-accounting** to set main account `4410`.
-3. Enter RegNr `EN41481` and Stelnummer `WVWZZZE13TP024212`.
+3. Open **Ledger account** and enter RegNr `EN41481` and Stelnummer `WVWZZZE13TP024212`, then press Esc.
 4. Check that the ledger account reads `4410----Non ICP--EN41481-WVWZZZE13TP024212`.
 5. Click **Save**, then **Post**.
 
