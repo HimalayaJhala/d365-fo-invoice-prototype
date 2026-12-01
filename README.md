@@ -78,9 +78,15 @@ Progress is kept in the browser's local storage, so reloading the page doesn't l
 ```
 index.html    the application
 README.md     this file
+render.yaml   Render static site definition
 .nojekyll     tells GitHub Pages to serve files as they are
 ```
 
 ## Deployment
 
-GitHub Pages serves the site from the root of the `main` branch. A push to `main` usually goes live within a minute.
+The site is deployed in two places, both from the root of the `main` branch:
+
+- **GitHub Pages**, configured in the repository settings.
+- **Render**, as a static site defined in `render.yaml`. To recreate it, choose New > Blueprint in Render and point it at this repository.
+
+A push to `main` updates both, usually within a minute or two.
